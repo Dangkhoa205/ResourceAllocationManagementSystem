@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: resource-allocation
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/khoahd19}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    # Code-first: Hibernate generates/updates tables from @Entity classes
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.khoahd19.ram: INFO
