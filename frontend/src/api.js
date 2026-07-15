@@ -1,6 +1,7 @@
-// Simple API client. In dev, Vite proxies these paths to http://localhost:8080.
+// Simple API client. Calls go to /api/* so SPA routes never collide with API paths;
+// the dev proxy (Vite) and nginx strip the /api prefix before forwarding to Spring Boot.
 async function request(path, options = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(`/api${path}`, {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   })
